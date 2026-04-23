@@ -1,0 +1,42 @@
+
+conecxion en java:
+
+bd_conccion:
+
+import java.sql.*;
+
+public class bd_coneccion {
+ 
+   static String url="jdbc:mysql://localhost:3306/supermercado_db";
+    static String user= "root";
+    static String pass= "admin";
+    
+    public static Connection conectar()
+            
+    {
+     Connection con=null;
+     
+     try
+     {
+      con=DriverManager.getConnection(url,user,pass);
+         System.out.println("conexcion exitosa"); 
+            
+     }catch(SQLException e)
+        
+     {
+     e.printStackTrace(); 
+     }
+        return con;
+     
+    }
+}
+
+
+
+
+
+
+modelo(eso es para que la coneccion de pueda realizar):
+
+        bd_coneccion dbc=new bd_coneccion(); 
+        dbc.conectar();

@@ -1,0 +1,124 @@
+base de datos:
+
+CREATE DATABASE supermercado_db;
+USE supermercado_db;
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
+    contrasena VARCHAR(255) NOT NULL,
+    rol ENUM('admin','cajero','gerente') NOT NULL,
+    estado ENUM('activo','inactivo') DEFAULT 'activo',
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+select * from usuarios
+
+CREATE TABLE empleados (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
+    cargo VARCHAR(50),
+    telefono VARCHAR(15),
+    id_usuario INT,
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
+);
+
+select * from empleados
+
+CREATE TABLE categorias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL
+);
+
+select * from categorias
+
+CREATE TABLE productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    codigo_barras VARCHAR(50) UNIQUE,
+    precio DECIMAL(10,2) NOT NULL,
+    stock INT DEFAULT 0,
+    fecha_vencimiento DATE,
+    id_categoria INT,
+    FOREIGN KEY (id_categoria) REFERENCES categorias(id)
+);
+
+select * from productos 
+
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(15),
+    correo VARCHAR(100)
+);
+
+select * from clientes
+
+CREATE TABLE metodos_pago (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tipo ENUM('efectivo','tarjeta','transferencia') NOT NULL
+);
+
+ select * from metodos_pago
+ 
+ CREATE TABLE ventas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    id_cliente INT,
+    id_empleado INT,
+    total DECIMAL(10,2) NOT NULL,
+    id_metodo_pago INT,
+    FOREIGN KEY (id_cliente) REFERENCES clientes(id),
+    FOREIGN KEY (id_empleado) REFERENCES empleados(id),
+    FOREIGN KEY (id_metodo_pago) REFERENCES metodos_pago(id)
+);
+
+ select * from ventas 
+ 
+ CREATE TABLE detalle_ventas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_venta INT,
+    id_producto INT,
+    cantidad INT NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    subtotal DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_venta) REFERENCES ventas(id),
+    FOREIGN KEY (id_producto) REFERENCES productos(id)
+);
+
+ select * from detalle_ventas 
+ 
+ CREATE TABLE proveedores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(15),
+    correo VARCHAR(100)
+);
+
+ select * from proveedores
+ 
+ CREATE TABLE inventario (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_producto INT,
+    cantidad_actual INT NOT NULL,
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_producto) REFERENCES productos(id)
+);
+
+ select * from inventario
+ 
+ CREATE TABLE auditoria (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT,
+    accion VARCHAR(100),
+    fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    descripcion TEXT,
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
+);
+
+ select * from auditoria 
+
+
+
+
